@@ -190,9 +190,9 @@
 				required={true}
 			/>
 			<div class="form-text">
-				Manifest of a Fractal task package (this is typically the content of <code
-					>__FRACTAL_MANIFEST__.json</code
-				>)
+				Manifest of a Fractal task package (this is typically the content of <code>
+					__FRACTAL_MANIFEST__.json
+				</code>)
 			</div>
 		</div>
 		<div class="col">

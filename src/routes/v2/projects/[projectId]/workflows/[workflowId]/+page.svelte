@@ -777,13 +777,17 @@
 				{#if expandWorkflowDescription}
 					<button
 						class="btn btn-link fw-light p-0 mb-2"
-						onclick={() => (expandWorkflowDescription = false)}>Show less</button
+						onclick={() => (expandWorkflowDescription = false)}
 					>
+						Show less
+					</button>
 				{:else}
 					<button
 						class="btn btn-link fw-light p-0 mb-2"
-						onclick={() => (expandWorkflowDescription = true)}>Show more</button
+						onclick={() => (expandWorkflowDescription = true)}
 					>
+						Show more
+					</button>
 				{/if}
 			{:else}
 				{workflow.description}
@@ -974,8 +978,10 @@
 						<a
 							href="/v2/projects/{project.id}/workflows/{workflow.id}/jobs{selectedDataset
 								? '?dataset=' + selectedDataset.id
-								: ''}">job list</a
-						>.
+								: ''}"
+						>
+							job list
+						</a>.
 					</div>
 				</div>
 			</div>
@@ -1031,8 +1037,9 @@
 													aria-label="Hide runs"
 													class="btn btn-link p-0 text-white"
 													onclick={() => (expandedWorkflowTask = undefined)}
-													><i class="bi bi-caret-down-fill"></i></button
 												>
+													<i class="bi bi-caret-down-fill"></i>
+												</button>
 											{:else}
 												<button
 													aria-label="Show runs for {workflowTask.alias

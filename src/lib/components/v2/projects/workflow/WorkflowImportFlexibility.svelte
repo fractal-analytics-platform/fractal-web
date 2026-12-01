@@ -58,9 +58,9 @@
 			{#if data.outcome !== 'success'}
 				{#if data.available_tasks.some((task) => !data.version || includeOlderVersions || (!includeOlderVersions && !task.older_than_target))}
 					<div class="row row-cols-lg-auto g-3 align-items-center">
-						<label class="col-12" for="workflow-import-available-versions"
-							>Available versions:</label
-						>
+						<label class="col-12" for="workflow-import-available-versions">
+							Available versions:
+						</label>
 						<div class="col-12">
 							<select
 								bind:value={selectedVersions[index]}
