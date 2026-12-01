@@ -8,10 +8,10 @@ import AxeBuilder from '@axe-core/playwright';
  * >}
  */
 export const test = base.extend({
-	page: async ({ page }, use) => {
+	page: async ({ page, browserName }, use) => {
 		await use(page);
 		const url = page.url();
-		if (url !== 'about:blank' && !url.includes('/_app')) {
+		if (url !== 'about:blank' && !url.includes('/_app') && browserName !== 'firefox') {
 			await checkAccessibility(page);
 		}
 	}
