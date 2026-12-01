@@ -68,7 +68,7 @@ export default defineConfig({
 			reuseExistingServer: !process.env.CI
 		},
 		{
-			command: './tests/start-test-server.sh --branch main',
+			command: './tests/start-test-server.sh 2.28.1a0',
 			port: 8000,
 			stdout: 'pipe',
 			reuseExistingServer: !process.env.CI,
