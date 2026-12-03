@@ -1,8 +1,8 @@
 _Note: Numbers like (\#123) point to closed Pull Requests on the fractal-web repository._
 
-# Unreleased
+# 1.30.2
 
-- Experimental feature: added `apptainer`-based tasks collection (\#1302);
+- Experimental feature: added `apptainer`-based tasks collection (\#1302, \#1304);
 - Replace https://github.com/hms-dbmi/vizarr link with https://github.com/BioNGFF/vizarr (\#1298).
 - Replace https://github.com/allen-cell-animated/vole-app with https://github.com/AllenCell/vole-app (\#1298).
 

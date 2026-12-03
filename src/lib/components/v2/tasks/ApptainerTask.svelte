@@ -99,7 +99,9 @@
 					onchange={() => formErrorHandler.removeValidationError('file')}
 				/>
 				{#if tarFiles && tarFiles.length > 0}
-					<button class="btn btn-outline-secondary" onclick={clearTarFileUpload}> Clear </button>
+					<button type="button" class="btn btn-outline-secondary" onclick={clearTarFileUpload}>
+						Clear
+					</button>
 				{/if}
 				<span class="invalid-feedback">{$validationErrors['file']}</span>
 			</div>
