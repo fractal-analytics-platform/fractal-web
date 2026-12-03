@@ -4,6 +4,7 @@ The following table shows which `fractal-server` versions are compatible with wh
 
 | fractal-web | fractal-server |
 | ----------- | -------------- |
+| 1.30.2      | 2.28.1         |
 | 1.30.1      | 2.27.0         |
 | 1.30.0      | 2.27.0         |
 | 1.29.10     | 2.24.2         |
