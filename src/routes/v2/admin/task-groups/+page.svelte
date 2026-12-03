@@ -198,9 +198,9 @@
 				</div>
 				<div class="col-lg-4 pe-5">
 					<div class="row mt-1">
-						<label class="col-xl-4 col-lg-5 col-3 col-form-label" for="task_group_id"
-							>Task Group ID</label
-						>
+						<label class="col-xl-4 col-lg-5 col-3 col-form-label" for="task_group_id">
+							Task Group ID
+						</label>
 						<div class="col-xl-8 col-lg-7 col-9">
 							<input
 								type="number"
