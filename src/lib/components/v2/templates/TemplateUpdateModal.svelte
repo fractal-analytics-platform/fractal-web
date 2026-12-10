@@ -1,7 +1,7 @@
 <script>
-	import { FormErrorHandler } from '$lib/common/errors';
-	import Modal from '$lib/components/common/Modal.svelte';
-	import { normalizePayload } from 'fractal-components';
+	import { FormErrorHandler } from '#lib/common/errors.js';
+	import Modal from '#lib/components/common/Modal.svelte';
+	import { normalizePayload } from '#fractal-components';
 
 	/**
 	 * @typedef {Object} Props
@@ -15,7 +15,7 @@
 	let modal = $state();
 
 	/**
-	 * @type {import('fractal-components/types/api').WorkflowTemplate|undefined}
+	 * @type {import('#fractal-components/types/api').WorkflowTemplate|undefined}
 	 */
 	let template = $state();
 	/**
@@ -103,7 +103,7 @@
 							id="template-user-group-id"
 							bind:value={template.user_group_id}
 						>
-							<option value={null}>Select...</option>
+							<option value={null}>None (only me)</option>
 							{#each groups as group, index (index)}
 								<option value={group[0]}>{group[1]}</option>
 							{/each}

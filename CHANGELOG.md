@@ -4,6 +4,70 @@ _Note: Numbers like (\#123) point to closed Pull Requests on the fractal-web rep
 
 - Support `slurm_rest` runner backend and resource type (\#1299).
 
+# 1.30.2
+
+- Experimental feature: added `apptainer`-based tasks collection (\#1302, \#1304);
+- Replace https://github.com/hms-dbmi/vizarr link with https://github.com/BioNGFF/vizarr (\#1298).
+- Replace https://github.com/allen-cell-animated/vole-app with https://github.com/AllenCell/vole-app (\#1298).
+
+# 1.30.1
+
+> WARNING: This release re-enable the `ORIGIN` environment variable.
+
+- Restore usage of ORIGIN environment variable (\#1297).
+- Use ubuntu-26.04 in CI (\#1296).
+- Remove `/viewer` from vole-viewer link (\#1297).
+
+# 1.30.0
+
+> **NOTE**: When upgrading to this version, you should also upgrade
+> `fractal-server` to version 2.27.0 (or more recent) - to make sure that
+> self-registration error responses are handled properly.
+
+> **NOTE**: This release deprecates the `ORIGIN` environment variable.
+> It can be removed and no further action should be necessary.
+> This change may be reverted in a future release, as tracked at
+> https://github.com/fractal-analytics-platform/fractal-web/issues/1292
+
+- Migration to Svelte Kit v3 (\#1260).
+- Added Node 26 in CI configuration (\#1265).
+- Bump `pixi` version used in tests and set `DO_NOT_TRACK` (\#1275).
+- Documentation: bump `zensical` to 0.0.72 and enable privacy plugin (\#1284).
+- Handle custom OAuth2 registration message (\#1289).
+- Pin GitHub Actions to use `ubuntu-24.04` and python 3.14 (\#1291).
+- Bump zensical to 0.0.74 (\#1291).
+- Remove `3.9` and `3.10` from supported Python versions and add `3.15` (\#1285).
+
+# 1.29.10
+
+- Improve privacy laws compliance in documentation pages (\#1262).
+- Do not log 403 backend responses as errors (\#1264).
+- Fix stuck save/discard issue (\#1268).
+
+# 1.29.9
+
+- Fix task for continuing workflow not updated after task reordering (\#1259).
+- Fix task running status not displayed in certain cases (\#1259).
+
+# 1.29.8
+
+- Improve handling of form errors (\#1251).
+- Fix bug on workflow task arguments import (\#1251).
+- Fix logger timezone issue (\#1251).
+- Add `roi=1` query parameter to vizarr URLs (\#1251).
+
+# 1.29.7
+
+- JSON schema form: support additional properties keys rename (\#1245).
+- Include also task meta, alias and description during task duplication (\#1245).
+- Improve error handling of workflow task arguments import (\#1245).
+
+# 1.29.6
+
+- Use `text/plain` response in `/profile/token` route (\#1230).
+- Fix JSON Schema Form remove property button misaligned and not working (\#1232).
+- Propagate Escape key from help page to help modal (\#1232).
+
 # 1.29.5
 
 - Add modal to retrieve Slurm cluster queue using the `/job/squeue/` endpoint (\#1227).

@@ -1,13 +1,13 @@
 <script>
-	import { FormErrorHandler } from '$lib/common/errors';
+	import { FormErrorHandler } from '#lib/common/errors.js';
 	import TaskGroupSelector from './TaskGroupSelector.svelte';
-	import { recentActivities } from '$lib/stores';
-	import { PropertyDescription } from 'fractal-components';
+	import { recentActivities } from '#lib/stores.js';
+	import { PropertyDescription } from '#fractal-components';
 
 	/**
 	 * @typedef {Object} Props
 	 * @property {'pypi'|'local'} [packageType]
-	 * @property {import('fractal-components/types/api').User} user
+	 * @property {import('#fractal-components/types/api').User} user
 	 * @property {string|null} defaultGroupName
 	 */
 
@@ -21,6 +21,7 @@
 	/** @type {Array<{key: string, value: string, type: 'pre' | 'post'}>} */
 	let pinnedPackageVersions = $state([]);
 	let privateTask = $state(false);
+	/** @type {number|null} */
 	let selectedGroup = $state(null);
 	/** @type {TaskGroupSelector|undefined} */
 	let taskGroupSelector = $state();
@@ -106,7 +107,7 @@
 		taskCollectionInProgress = false;
 
 		if (response.ok) {
-			const result = /** @type {import('fractal-components/types/api').TaskGroupActivityV2} */ (
+			const result = /** @type {import('#fractal-components/types/api').TaskGroupActivityV2} */ (
 				await response.json()
 			);
 			recentActivities.set([...$recentActivities, result]);
@@ -252,12 +253,11 @@
 						class:is-invalid={$validationErrors['python_version']}
 					>
 						<option value="">Select...</option>
-						<option>3.9</option>
-						<option>3.10</option>
 						<option>3.11</option>
 						<option>3.12</option>
 						<option>3.13</option>
 						<option>3.14</option>
+						<option>3.15</option>
 					</select>
 					<span class="invalid-feedback">{$validationErrors['python_version']}</span>
 				</div>

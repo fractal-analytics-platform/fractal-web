@@ -1,4 +1,4 @@
-import { describe, beforeEach, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 
@@ -6,8 +6,8 @@ import userEvent from '@testing-library/user-event';
 global.fetch = vi.fn();
 
 // Mocking public variables
-vi.mock('$env/dynamic/public', () => {
-	return { env: {} };
+vi.mock('$app/env/public', () => {
+	return {};
 });
 
 // Mocking the page store
@@ -58,10 +58,6 @@ function mockTaskGroups() {
 }
 
 describe('Admin task-groups page', () => {
-	beforeEach(() => {
-		/** @type {import('vitest').Mock} */ (fetch).mockClear();
-	});
-
 	it('Search without filters', async () => {
 		const mockRequest = mockTaskGroups();
 

@@ -15,11 +15,11 @@ fi
 
 fractal_server_test_path="/tmp/fractal-test-server"
 
-PIXI_VERSION="0.66.0"
+PIXI_VERSION="0.83.0"
 
 if [ "$SKIP_PIXI_TEST" != "true" ] && [ ! -d "/tmp/pixi/${PIXI_VERSION}" ]; then
   mkdir -p "/tmp/pixi/${PIXI_VERSION}/bin"
-  curl -fsSL https://pixi.sh/install.sh | PIXI_VERSION="v${PIXI_VERSION}" bash
+  curl -fsSL https://pixi.sh/install.sh | DO_NOT_TRACK=1 PIXI_VERSION="v${PIXI_VERSION}" bash
   cp ~/.pixi/bin/pixi "/tmp/pixi/${PIXI_VERSION}/bin"
 fi
 
@@ -36,7 +36,15 @@ if [ ! -d "$fractal_server_test_path" ]; then
     echo "OAUTH_CLIENT_ID=client_test_web_id" >> "${fractal_server_test_path}/.fractal_server.env"
     echo "OAUTH_CLIENT_SECRET=client_test_web_secret" >> "${fractal_server_test_path}/.fractal_server.env"
     echo "OAUTH_REDIRECT_URL=http://localhost:5173/auth/login/oauth2/" >> "${fractal_server_test_path}/.fractal_server.env"
-    echo "OAUTH_OIDC_CONFIG_ENDPOINT=http://127.0.0.1:5556/dex/.well-known/openid-configuration" >> "${fractal_server_test_path}/.fractal_server.env"
+    if [ -z "$OAUTH_OIDC_CONFIG_ENDPOINT" ]; then
+      echo "OAUTH_OIDC_CONFIG_ENDPOINT=$OAUTH_OIDC_CONFIG_ENDPOINT" >> "${fractal_server_test_path}/.fractal_server.env"
+    else
+      echo "OAUTH_OIDC_CONFIG_ENDPOINT=http://127.0.0.1:5556/dex/.well-known/openid-configuration" >> "${fractal_server_test_path}/.fractal_server.env"
+    fi
+  fi
+
+  if [ -z "$POSTGRES_HOST" ]; then
+    echo "POSTGRES_HOST=$POSTGRES_HOST" >> "${fractal_server_test_path}/.fractal_server.env"
   fi
 
   cd "$fractal_server_test_path"
@@ -44,7 +52,8 @@ if [ ! -d "$fractal_server_test_path" ]; then
   # Virtualenv, dependencies and db
   python3 -m venv venv
   . venv/bin/activate
-  pip install "$pip_arg"
+  python3 -m pip install pip --upgrade
+  python3 -m pip install "$pip_arg"
   fractalctl set-db
   fractalctl init-db-data --resource resource.json --profile default --admin-email admin@fractal.xy --admin-pwd 1234  --admin-project-dir /tmp
 else

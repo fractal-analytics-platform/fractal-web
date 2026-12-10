@@ -17,8 +17,8 @@ vi.mock('$app/state', () => {
 });
 
 // Mocking public variables
-vi.mock('$env/dynamic/public', () => {
-	return { env: {} };
+vi.mock('$app/env/public', () => {
+	return {};
 });
 
 // Mocking fetch
@@ -59,7 +59,6 @@ import RunWorkflowModal from '../../src/lib/components/v2/workflow/RunWorkflowMo
 
 describe('RunWorkflowModal', () => {
 	beforeEach(() => {
-		/** @type {import('vitest').Mock} */ (fetch).mockClear();
 		mockOnMountCalls();
 	});
 

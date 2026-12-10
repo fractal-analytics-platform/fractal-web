@@ -2,7 +2,9 @@
 import js from '@eslint/js';
 import svelte from 'eslint-plugin-svelte';
 import globals from 'globals';
-import svelteConfig from './svelte.config.js';
+import { loadConfig } from '@sveltejs/load-config';
+
+const svelteConfig = (await loadConfig('./', { traverse: false }))?.config;
 
 /** @type {import('eslint').Linter.Config[]} */
 export default [
@@ -31,7 +33,14 @@ export default [
 			'**/pnpm-lock.yaml',
 			'**/package-lock.json',
 			'**/yarn.lock',
-			'local'
+			'local',
+			'.venv',
+			'docs/help/assets/javascripts',
+			'docs/help/assets/external',
+			'docs/help/minimal/assets/javascripts',
+			'docs/help/minimal/assets/external',
+			'.cache',
+			'help/.cache'
 		]
 	},
 	js.configs.recommended,

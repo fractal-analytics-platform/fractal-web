@@ -24,7 +24,6 @@ import UserEditor from '../../src/lib/components/v2/admin/UserEditor.svelte';
 
 describe('UserEditor', () => {
 	beforeEach(async () => {
-		/** @type {import('vitest').Mock} */ (fetch).mockClear();
 		mockResourcesAndProfiles();
 		global.window.bootstrap = await import('bootstrap');
 	});
@@ -74,17 +73,19 @@ describe('UserEditor', () => {
 			return /** @type {Response} */ ({
 				ok: false,
 				status: 422,
-				json: () =>
+				text: () =>
 					new Promise((resolve) =>
-						resolve({
-							detail: [
-								{
-									loc: ['body', 'project_dirs', 0],
-									msg: 'mocked_error',
-									type: 'value_error'
-								}
-							]
-						})
+						resolve(
+							JSON.stringify({
+								detail: [
+									{
+										loc: ['body', 'project_dirs', 0],
+										msg: 'mocked_error',
+										type: 'value_error'
+									}
+								]
+							})
+						)
 					)
 			});
 		});

@@ -1,6 +1,7 @@
 [project]
 site_name = "Fractal User Guide"
 extra_css = ["extra.css"]
+extra_javascript = ["extra.js"]
 copyright = """
 Copyright 2026 © BioVisionCenter (University of Zurich) - see
 <u><a href="https://github.com/fractal-analytics-platform/fractal-web/blob/main/LICENSE">LICENSE</a></u>.
@@ -65,6 +66,9 @@ resolve_closest=true
 
 [project.plugins.section-index]
 
+[project.plugins.privacy]
+log_level = "info"
+
 [project.extra]
 enable_fractal_links = true
 fractal_links_base_url = ""
@@ -83,4 +87,4 @@ permalink = true
 
 [project.markdown_extensions.pymdownx.snippets]
 base_path = ["help/snippets"]
-check_paths = true         
+check_paths = true

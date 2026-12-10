@@ -1,12 +1,12 @@
-import { env } from '$env/dynamic/private';
+import { AUTH_COOKIE_NAME } from '$app/env/private';
 
 export async function GET({ cookies }) {
-	const cookie = cookies.get(env.AUTH_COOKIE_NAME || 'fastapiusersauth');
+	const cookie = cookies.get(AUTH_COOKIE_NAME);
 
-	return new Response(JSON.stringify({ token: cookie }), {
+	return new Response(cookie, {
 		status: 200,
 		headers: {
-			'Content-Type': 'application/json'
+			'Content-Type': 'text/plain'
 		}
 	});
 }

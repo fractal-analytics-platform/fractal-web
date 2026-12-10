@@ -1,18 +1,23 @@
 <script>
-	import { deepCopy, getPropertiesToIgnore, JSchema, SchemaValidator } from 'fractal-components';
 	import manifestSchema from './manifest_v2.json';
-	import { adaptJsonSchema, stripDiscriminator } from 'fractal-components/jschema/jschema_adapter';
+	import { adaptJsonSchema, stripDiscriminator } from '#fractal-components/jschema/jschema_adapter';
 	import { tick } from 'svelte';
 	import DragAndDropUploader from './DragAndDropUploader.svelte';
 	import example from './example-task-manifest.json';
-	import { isValidArgsSchemaVersion } from 'fractal-components/jschema/jschema_validation';
+	import {
+		isValidArgsSchemaVersion,
+		SchemaValidator
+	} from '#fractal-components/jschema/jschema_validation';
+	import JSchema from '#fractal-components/jschema/JSchema.svelte';
+	import { deepEquals } from '#fractal-components/common/utils.js';
+	import { getPropertiesToIgnore } from '#fractal-components/jschema/property_utils.js';
 
 	let manifest = $state();
 	/** @type {string[]} */
 	let tasks = $state([]);
 	let selectedTaskName = $state('');
 	let selectedSchema = $state();
-	/** @type {import("fractal-components/types/jschema").ArgsSchemaVersion} */
+	/** @type {import("#fractal-components/types/jschema").ArgsSchemaVersion} */
 	let schemaVersion = $state('pydantic_v2');
 	/** @type {'parallel'|'non_parallel'} */
 	let selectedSchemaType = $state('non_parallel');
@@ -170,11 +175,9 @@
 		if (!newData) {
 			return;
 		}
-		const newDataCopy = deepCopy(newData);
-		const updatedOldData = JSON.stringify(newDataCopy, null, 2);
 		// Update the data only if something is changed, to avoid triggering uneccessary events
-		if (updatedOldData !== jsonDataString) {
-			jsonDataString = updatedOldData;
+		if (jsonDataString === '' || !deepEquals(newData, JSON.parse(jsonDataString))) {
+			jsonDataString = JSON.stringify(newData, null, 2);
 			dataError = '';
 			schemaData = JSON.parse(jsonDataString);
 		}

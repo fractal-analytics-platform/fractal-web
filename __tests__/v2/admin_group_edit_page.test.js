@@ -1,4 +1,4 @@
-import { describe, it, beforeEach, expect, vi } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { fireEvent, render } from '@testing-library/svelte';
 
 // Mocking fetch
@@ -26,10 +26,6 @@ vi.mock('$app/state', () => {
 import page from '../../src/routes/v2/admin/groups/[groupId]/edit/+page.svelte';
 
 describe('Admin group edit page', () => {
-	beforeEach(() => {
-		/** @type {import('vitest').Mock} */ (fetch).mockClear();
-	});
-
 	it('User is added successfully', async () => {
 		const result = render(page);
 
@@ -51,7 +47,7 @@ describe('Admin group edit page', () => {
 		/** @type {import('vitest').Mock} */ (fetch).mockResolvedValue({
 			ok: false,
 			status: 422,
-			json: async () => ({ detail: 'An error happened' })
+			text: async () => JSON.stringify({ detail: 'An error happened' })
 		});
 
 		fireEvent.dragStart(result.getByRole('button', { name: 'mario@fractal.xy' }));

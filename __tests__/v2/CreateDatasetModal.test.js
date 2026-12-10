@@ -1,4 +1,4 @@
-import { describe, it, beforeEach, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 
@@ -25,7 +25,7 @@ import CreateDatasetModal from '../../src/lib/components/v2/projects/datasets/Cr
 
 const defaultProps = {
 	props: {
-		project: /** @type {import("fractal-components/types/api").ProjectV2} */ ({
+		project: /** @type {import("#fractal-components/types/api").ProjectV2} */ ({
 			id: 1,
 			name: 'My Project'
 		}),
@@ -48,7 +48,6 @@ function mockFetch() {
 
 describe('CreateDatasetModal', () => {
 	beforeEach(async () => {
-		/** @type {import('vitest').Mock} */ (fetch).mockClear();
 		global.window.bootstrap = await import('bootstrap');
 	});
 
@@ -145,25 +144,26 @@ describe('CreateDatasetModal', () => {
 		/** @type {import('vitest').Mock} */ (fetch).mockResolvedValueOnce({
 			ok: false,
 			status: 422,
-			json: async () => ({
-				detail: [
-					{
-						loc: ['body', 'name'],
-						msg: 'validation error 1',
-						type: 'value_error'
-					},
-					{
-						loc: ['body', 'project_dir'],
-						msg: 'validation error 2',
-						type: 'value_error'
-					},
-					{
-						loc: ['body', 'zarr_subfolder'],
-						msg: 'validation error 3',
-						type: 'value_error'
-					}
-				]
-			})
+			text: async () =>
+				JSON.stringify({
+					detail: [
+						{
+							loc: ['body', 'name'],
+							msg: 'validation error 1',
+							type: 'value_error'
+						},
+						{
+							loc: ['body', 'project_dir'],
+							msg: 'validation error 2',
+							type: 'value_error'
+						},
+						{
+							loc: ['body', 'zarr_subfolder'],
+							msg: 'validation error 3',
+							type: 'value_error'
+						}
+					]
+				})
 		});
 
 		const result = render(CreateDatasetModal, defaultProps);

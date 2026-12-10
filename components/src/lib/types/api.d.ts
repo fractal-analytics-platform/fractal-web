@@ -159,11 +159,7 @@ export type TemplatePage = Pagination<WorkflowTemplateGroup> & {
 };
 
 export type TaskV2Type =
-	| 'non_parallel'
-	| 'parallel'
-	| 'compound'
-	| 'converter_non_parallel'
-	| 'converter_compound';
+	'non_parallel' | 'parallel' | 'compound' | 'converter_non_parallel' | 'converter_compound';
 
 export type TaskV2 = {
 	id: number;
@@ -504,4 +500,9 @@ export type Profile = {
 	jobs_remote_dir: string | null;
 	tasks_remote_dir: string | null;
 	pixi_cache_dir: string | null;
+};
+
+export type OAuth2ErrorMessage = {
+	error_msg: string;
+	params: Array<{ text: string } & ({ url: string } | { email: string })>;
 };

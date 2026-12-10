@@ -62,9 +62,14 @@ export default defineConfig({
 
 	webServer: [
 		{
+			command: 'node ./tests/proxy-oauth2.js',
+			port: 5556,
+			stdout: 'pipe',
+			reuseExistingServer: !process.env.CI
+		},
+		{
 			command: './tests/start-test-server.sh --branch ihb-develop',
 			port: 8000,
-			waitForPort: true,
 			stdout: 'pipe',
 			reuseExistingServer: !process.env.CI,
 			timeout: 120000
@@ -72,7 +77,12 @@ export default defineConfig({
 		{
 			command: 'node ./tests/fake-job-server.js',
 			port: 8080,
-			waitForPort: true,
+			stdout: 'pipe',
+			reuseExistingServer: !process.env.CI
+		},
+		{
+			command: 'uv run zensical serve --dev-addr 127.0.0.1:8001',
+			port: 8001,
 			stdout: 'pipe',
 			reuseExistingServer: !process.env.CI
 		},

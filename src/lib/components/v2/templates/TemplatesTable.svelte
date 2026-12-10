@@ -1,13 +1,12 @@
 <script>
-	import { getAlertErrorFromResponse } from '$lib/common/errors';
-	import TemplateUpdateModal from '$lib/components/v2/templates/TemplateUpdateModal.svelte';
-	import TemplateInfoModal from '$lib/components/v2/templates/TemplateInfoModal.svelte';
-	import TemplateImportModal from '$lib/components/v2/templates/TemplateImportModal.svelte';
-	import ConfirmActionButton from '$lib/components/common/ConfirmActionButton.svelte';
-	import Paginator from '$lib/components/common/Paginator.svelte';
+	import { getAlertErrorFromResponse } from '#lib/common/errors.js';
+	import TemplateUpdateModal from '#lib/components/v2/templates/TemplateUpdateModal.svelte';
+	import TemplateInfoModal from '#lib/components/v2/templates/TemplateInfoModal.svelte';
+	import TemplateImportModal from '#lib/components/v2/templates/TemplateImportModal.svelte';
+	import ConfirmActionButton from '#lib/components/common/ConfirmActionButton.svelte';
+	import Paginator from '#lib/components/common/Paginator.svelte';
 	import { page } from '$app/state';
 	import { onMount, tick } from 'svelte';
-	import { pushState } from '$app/navigation';
 
 	/**
 	 * @typedef {Object} Props
@@ -36,7 +35,7 @@
 		handleSelect
 	} = $props();
 
-	/** @type {import('fractal-components/types/api').TemplatePage} */
+	/** @type {import('#fractal-components/types/api').TemplatePage} */
 	let templatePage = $state({
 		current_page: 1,
 		page_size: 10,
@@ -47,7 +46,7 @@
 	/** @type {Array<string|null>} */
 	let descriptions = $state([]);
 
-	/** @type {import('fractal-components/types/api').WorkflowTemplateGroupMember []}*/
+	/** @type {import('#fractal-components/types/api').WorkflowTemplateGroupMember []}*/
 	let selectedTemplates = $state([]);
 
 	/** @type {TemplateImportModal|undefined} */
@@ -106,7 +105,6 @@
 			templateName === undefined &&
 			templateVersion === undefined
 	);
-
 	const isDirtyFromApplied = $derived(
 		currentState.templateId != lastAppliedState.templateId ||
 			currentState.isOwner !== lastAppliedState.isOwner ||
@@ -115,7 +113,6 @@
 				!(currentState.templateName === '' && lastAppliedState.templateName === undefined)) ||
 			currentState.templateVersion != lastAppliedState.templateVersion
 	);
-
 	const applyClass = $derived(isDirtyFromApplied ? 'btn-primary' : 'btn-secondary');
 	const resetClass = $derived(!isDefault ? 'btn-warning' : 'btn-secondary');
 
@@ -162,10 +159,10 @@
 				: url.searchParams.delete('version');
 		}
 		await tick();
-		// eslint-disable-next-line svelte/no-navigation-without-resolve
-		pushState(url, {});
 
-		let response = await fetch(`/api/v2/workflow-template?${params.toString()}`);
+		window.history.pushState({ path: url.toString() }, '', url.toString());
+
+		const response = await fetch(`/api/v2/workflow-template?${params.toString()}`);
 		if (response.ok) {
 			templatePage = await response.json();
 			selectedTemplates = templatePage.items.map((item) => item.templates[0]);
@@ -207,8 +204,11 @@
 	 * @returns {Promise<*>}
 	 */
 	async function handleDeleteTemplate(templateId) {
+		const headers = new Headers();
+		headers.set('Content-Type', 'application/json');
 		const response = await fetch(`/api/v2/workflow-template/${templateId}`, {
-			method: 'DELETE'
+			method: 'DELETE',
+			headers
 		});
 
 		if (response.ok) {
@@ -250,7 +250,6 @@
 			<div class="col-2">
 				<button
 					class="btn btn-outline-primary"
-					aria-label="Import"
 					onclick={() => {
 						importTemplateModal?.show();
 					}}

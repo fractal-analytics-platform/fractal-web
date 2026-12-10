@@ -1,11 +1,11 @@
 <script>
-	import { isParallelType } from 'fractal-components';
+	import { isParallelType } from '#fractal-components';
 
 	/**
 	 * @typedef {Object} Props
-	 * @property {import('fractal-components/types/api').DatasetV2} dataset
-	 * @property {import('fractal-components/types/api').WorkflowTaskV2} workflowTask
-	 * @property {import('fractal-components/types/api').HistoryRunAggregated} run
+	 * @property {import('#fractal-components/types/api').DatasetV2} dataset
+	 * @property {import('#fractal-components/types/api').WorkflowTaskV2} workflowTask
+	 * @property {import('#fractal-components/types/api').HistoryRunAggregated} run
 	 * @property {number} index
 	 * @property {import('./RunStatusModal.svelte').default} runStatusModal
 	 */
@@ -67,7 +67,7 @@
 		{/if}
 		{#if run.num_done_units > 0}
 			<button
-				aria-label="Done images of run {index}"
+				aria-label="{run.num_done_units} done images in run {index}"
 				class="status-modal-btn btn btn-link text-decoration-none p-0"
 				onclick={openModal}
 			>

@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import { vi, expect } from 'vitest';
+import { expect, vi } from 'vitest';
 
 // required for svelte5 + jsdom as jsdom does not support matchMedia
 Object.defineProperty(window, 'matchMedia', {

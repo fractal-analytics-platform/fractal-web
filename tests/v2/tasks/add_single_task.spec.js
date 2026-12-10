@@ -238,7 +238,7 @@ async function openSingleTaskForm(page) {
 /**
  * @param {import('@playwright/test').Page} page
  * @param {string} taskName
- * @param {import('fractal-components/types/api.js').TaskV2Type} taskType
+ * @param {import('#fractal-components/types/api.js').TaskV2Type} taskType
  */
 async function getCreatedTaskModalData(page, taskName, taskType) {
 	const row = await getCreatedTaskRow(page, taskName);
@@ -247,7 +247,7 @@ async function getCreatedTaskModalData(page, taskName, taskType) {
 	const modalTitle = modal.locator('.modal-title');
 	await modalTitle.waitFor();
 	await expect(modalTitle).toHaveText(`Task ${taskName}`);
-	await waitStopSpinnerIn(page, '.modal.show');
+	await waitStopSpinnerIn(modal);
 	const items = await modal.locator('.list-group-item').all();
 	let task;
 	switch (taskType) {

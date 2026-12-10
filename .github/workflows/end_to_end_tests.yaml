@@ -1,13 +1,46 @@
 name: End-to-end tests
 
-on: workflow_call
+on:
+  workflow_call:
+  schedule:
+    # At 07:00 on Monday
+    - cron: '0 7 * * 1'
 
 permissions: {}
 
 jobs:
-  end_to_end_tests:
-    name: 'E2E tests - Node ${{ matrix.node-version }} - ${{ matrix.browser }} ${{ matrix.shard-index }}'
+  build_docs:
+    name: 'Build docs'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884
+        with:
+          version: 'latest-known'
+          enable-cache: false
+          python-version: '3.14'
+      - run: uv sync --frozen
+      - run: ./build-docs.sh
+
+      - name: Upload help pages
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs-help
+          path: docs/help
+          retention-days: 1
+          overwrite: true
+
+  end_to_end_tests:
+    needs: [build_docs]
+    name: 'E2E tests - Node ${{ matrix.node-version }} - ${{ matrix.browser }} ${{ matrix.shard-index }}'
+    runs-on: ubuntu-26.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-resolute
+      options: --user 1001
     timeout-minutes: 20
 
     env:
@@ -15,7 +48,7 @@ jobs:
       OAUTH_CLIENT_ID: client_test_web_id
       OAUTH_CLIENT_SECRET: client_test_web_secret
       OAUTH_REDIRECT_URL: 'http://localhost:5173/auth/login/oauth2/'
-      OAUTH_OIDC_CONFIG_ENDPOINT: 'http://127.0.0.1:5556/dex/.well-known/openid-configuration'
+      OAUTH_OIDC_CONFIG_ENDPOINT: 'http://localhost:5556/dex/.well-known/openid-configuration'
       PUBLIC_OAUTH_CLIENT_NAME: dexidp
       PUBLIC_FRACTAL_DATA_URL: http://localhost:3000/data
       PUBLIC_FRACTAL_VIZARR_VIEWER_URL: http://localhost:3000/data/vizarr
@@ -26,10 +59,11 @@ jobs:
       FRACTAL_ENABLE_TASK_GROUP_RESET: true
       PUBLIC_GUEST_USERNAME: guest@fractal.xy
       PUBLIC_GUEST_PASSWORD: guest
+      POSTGRES_HOST: postgres
 
     strategy:
       matrix:
-        node-version: ['24']
+        node-version: ['24', '26']
         browser: ['chromium', 'firefox']
         shard-index: [1, 2, 3]
         shard-total: [3]
@@ -55,12 +89,30 @@ jobs:
           - 5556:5556
 
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.14'
+
+      - name: Download help pages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: docs-help
+          path: docs/help
+
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884
+        with:
+          version: 'latest-known'
+          enable-cache: false
+          python-version: '3.14'
+
+      - run: uv sync --frozen
+
       - name: Set up node
-        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ matrix.node-version }}
           cache: npm
@@ -68,16 +120,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Playwright Browsers
-        timeout-minutes: 3
-        run: npx playwright install --with-deps --only-shell ${{ matrix.browser }}
-
       - name: Run Playwright tests
         run: npx playwright test --project=${{ matrix.browser }} --shard=${{ matrix.shard-index }}/${{ matrix.shard-total }}
 
       - name: Archive test results
         if: ${{ !cancelled() && hashFiles('test-results/**/*.png') != '' }}
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: test-results-folder-node-${{ matrix.node-version }}-${{ matrix.browser }}-${{ matrix.shard-index }}
           path: test-results
@@ -85,44 +133,48 @@ jobs:
 
       - name: Upload blob report to GitHub Actions Artifacts
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: blob-report-${{ matrix.node-version }}-${{ matrix.browser }}-${{ matrix.shard-index }}
           path: blob-report
           retention-days: 1
 
   merge-reports:
-    name: 'E2E tests - Merge Reports'
+    name: 'E2E tests - Merge Reports - Node ${{ matrix.node-version }}'
     # Merge reports after end_to_end_tests, even if some shards have failed
     if: ${{ !cancelled() }}
     needs: [end_to_end_tests]
 
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ['24', '26']
+
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 24
+          node-version: ${{ matrix.node-version }}
 
       - name: Install dependencies
         run: npm ci
 
       - name: Download blob reports from GitHub Actions Artifacts
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: all-blob-reports
-          pattern: blob-report-*
+          pattern: blob-report-${{ matrix.node-version }}-*
           merge-multiple: true
 
       - name: Merge into HTML Report
         run: npx playwright merge-reports --reporter html ./all-blob-reports
 
       - name: Upload HTML report
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: playwright-html-report-attempt-${{ github.run_attempt }}
+          name: playwright-html-report-${{ matrix.node-version }}-attempt-${{ github.run_attempt }}
           path: playwright-report
           retention-days: 7
