@@ -164,11 +164,11 @@ describe('ProfileEditor', () => {
 	it('SLURM REST profile - renders SSH fields', () => {
 		render(ProfileEditor, {
 			props: {
-				resource: /** @type {import('fractal-components/types/api').Resource} */ ({
+				resource: /** @type {import('#fractal-components/types/api').Resource} */ ({
 					id: 1,
 					type: 'slurm_rest'
 				}),
-				profile: /** @type {import('fractal-components/types/api').Profile} */ ({
+				profile: /** @type {import('#fractal-components/types/api').Profile} */ ({
 					id: 1,
 					resource_id: 1,
 					resource_type: 'slurm_rest'
