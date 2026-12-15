@@ -5,8 +5,7 @@ import path from 'path';
 import fs from 'fs';
 import os from 'os';
 import { deleteTask } from '../../utils/v2/task.js';
-
-const pythonInterpreter = process.env.PYTHON_INTERPRETER || '/usr/bin/python3';
+import { execFileSync } from 'child_process';
 
 test('Custom Python env task [v2]', async ({ page }) => {
 	await page.goto('/v2/tasks/management');
@@ -55,7 +54,9 @@ test('Custom Python env task [v2]', async ({ page }) => {
 	});
 
 	await test.step("Test \"One and only one must be set between 'package_root' and 'package_name'\" error", async () => {
-		await page.getByRole('textbox', { name: 'Python Interpreter' }).fill(pythonInterpreter);
+		await page
+			.getByRole('textbox', { name: 'Python Interpreter' })
+			.fill(getPythonInterpreterPath());
 		await page.getByRole('textbox', { name: 'Package Name' }).fill(randomName);
 
 		await page.getByRole('button', { name: 'Collect' }).click();
@@ -98,3 +99,14 @@ test('Custom Python env task [v2]', async ({ page }) => {
 		fs.rmdirSync(packageFolder);
 	});
 });
+
+function getPythonInterpreterPath() {
+	try {
+		return execFileSync('sh', ['-c', 'command -v python3'], {
+			encoding: 'utf8'
+		}).trim();
+	} catch {
+		// fallback if not found
+		return process.env.PYTHON_INTERPRETER || '/usr/bin/python3';
+	}
+}
