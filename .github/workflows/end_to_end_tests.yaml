@@ -60,7 +60,7 @@ jobs:
       PUBLIC_GUEST_USERNAME: guest@fractal.xy
       PUBLIC_GUEST_PASSWORD: guest
       POSTGRES_HOST: postgres
-      PYTHON_INTERPRETER: /usr/bin/python3.14
+      PYTHON_INTERPRETER: /__t/Python/3.14.10/x64/bin/python3
 
     strategy:
       matrix:
