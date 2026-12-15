@@ -60,5 +60,8 @@
 	},
 	"dependencies": {
 		"slim-select": "^4.6.2"
+	},
+	"allowScripts": {
+		"svelte-preprocess@6.0.5": true
 	}
 }

@@ -60,5 +60,8 @@
 		"#lib/*": "./src/lib/*",
 		"#fractal-components": "../components/src/lib/index.js",
 		"#fractal-components/*": "../components/src/lib/*"
+	},
+	"allowScripts": {
+		"svelte-preprocess@6.0.5": true
 	}
 }
