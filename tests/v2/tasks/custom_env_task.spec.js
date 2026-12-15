@@ -6,6 +6,8 @@ import fs from 'fs';
 import os from 'os';
 import { deleteTask } from '../../utils/v2/task.js';
 
+const pythonInterpreter = process.env.PYTHON_INTERPRETER || '/usr/bin/python3';
+
 test('Custom Python env task [v2]', async ({ page }) => {
 	await page.goto('/v2/tasks/management');
 	await waitPageLoading(page);
@@ -53,7 +55,7 @@ test('Custom Python env task [v2]', async ({ page }) => {
 	});
 
 	await test.step("Test \"One and only one must be set between 'package_root' and 'package_name'\" error", async () => {
-		await page.getByRole('textbox', { name: 'Python Interpreter' }).fill('/usr/bin/python3');
+		await page.getByRole('textbox', { name: 'Python Interpreter' }).fill(pythonInterpreter);
 		await page.getByRole('textbox', { name: 'Package Name' }).fill(randomName);
 
 		await page.getByRole('button', { name: 'Collect' }).click();
