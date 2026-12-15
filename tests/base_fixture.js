@@ -24,8 +24,9 @@ export const test = base.extend({
 export async function checkAccessibility(page, element = undefined) {
 	const axeBuilder = new AxeBuilder({ page })
 		.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-		// excluding slim-select due to aria-activedescendant issue
-		.exclude('.ss-main');
+		// excluding slim-select due to "aria-activedescendant" and "children role not present" issues
+		.exclude('.ss-main')
+		.exclude('.ss-list');
 	if (element) {
 		axeBuilder.include(element);
 	}

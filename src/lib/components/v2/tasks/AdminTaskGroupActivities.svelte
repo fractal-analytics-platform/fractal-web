@@ -303,9 +303,9 @@
 						<td>{taskGroupActivity.action}</td>
 
 						<td>
-							<span class="badge {getTaskActivityStatusBadgeClass(taskGroupActivity.status)}"
-								>{taskGroupActivity.status}</span
-							>
+							<span class="badge {getTaskActivityStatusBadgeClass(taskGroupActivity.status)}">
+								{taskGroupActivity.status}
+							</span>
 						</td>
 
 						<td>{new Date(taskGroupActivity.timestamp_started).toLocaleString()}</td>

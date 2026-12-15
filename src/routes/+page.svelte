@@ -87,18 +87,18 @@
 			<a href="/v2/jobs" class="btn btn-primary">Jobs</a>
 
 			{#if PUBLIC_ENABLE_HELP_LINKS}
-				<a href={PUBLIC_HELP_LINKS_BASE_URL || '/help'} target="_blank" class="btn btn-primary"
-					>User Guide</a
-				>
+				<a href={PUBLIC_HELP_LINKS_BASE_URL || '/help'} target="_blank" class="btn btn-primary">
+					User Guide
+				</a>
 			{/if}
 		</div>
 
 		{#if PUBLIC_FRACTAL_ADMIN_SUPPORT_EMAIL}
 			<h3 class="fw-light">Where to get support</h3>
 			<p>
-				<a href="mailto:{PUBLIC_FRACTAL_ADMIN_SUPPORT_EMAIL}"
-					>{PUBLIC_FRACTAL_ADMIN_SUPPORT_EMAIL}</a
-				>
+				<a href="mailto:{PUBLIC_FRACTAL_ADMIN_SUPPORT_EMAIL}">
+					{PUBLIC_FRACTAL_ADMIN_SUPPORT_EMAIL}
+				</a>
 			</p>
 		{/if}
 
