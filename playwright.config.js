@@ -68,7 +68,7 @@ export default defineConfig({
 			reuseExistingServer: !process.env.CI
 		},
 		{
-			command: './tests/start-test-server.sh --branch ihb-develop',
+			command: './tests/start-test-server.sh --branch main',
 			port: 8000,
 			stdout: 'pipe',
 			reuseExistingServer: !process.env.CI,
