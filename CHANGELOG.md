@@ -1,5 +1,9 @@
 _Note: Numbers like (\#123) point to closed Pull Requests on the fractal-web repository._
 
+# Unreleased
+
+- Support `slurm_rest` runner backend and resource type (\#1299).
+
 # 1.30.2
 
 - Experimental feature: added `apptainer`-based tasks collection (\#1302, \#1304);

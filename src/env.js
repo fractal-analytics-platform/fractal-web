@@ -25,8 +25,13 @@ export const variables = defineEnvVars({
 			if (!input) {
 				throw new Error('Environment variable FRACTAL_RUNNER_BACKEND is mandatory');
 			}
-			checkAllowedValues('FRACTAL_RUNNER_BACKEND', input, ['local', 'slurm_sudo', 'slurm_ssh']);
-			return /** @type {'local'|'slurm_sudo'|'slurm_ssh'} */ (input);
+			checkAllowedValues('FRACTAL_RUNNER_BACKEND', input, [
+				'local',
+				'slurm_sudo',
+				'slurm_ssh',
+				'slurm_rest'
+			]);
+			return /** @type {'local'|'slurm_sudo'|'slurm_ssh'|'slurm_rest'} */ (input);
 		}
 	},
 	WARNING_BANNER_PATH: { schema: (input) => input ?? '' },
