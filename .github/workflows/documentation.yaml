@@ -25,14 +25,14 @@ jobs:
           name: playwright-html-report-26-attempt-${{ github.run_attempt }}
           path: docs/playwright-report-26
 
-      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
           version: 'latest-known'
           enable-cache: false
           python-version: '3.14'
       - run: uv sync --frozen
       - run: ./build-docs.sh
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -52,7 +52,7 @@ jobs:
           npm run build
       - name: Move sandbox built files in docs site
         run: mv sandbox/build/ site/sandbox
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: 'site'
 
